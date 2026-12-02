@@ -4,10 +4,18 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "Procedures")
-public class Procedures {
+@NoArgsConstructor 
+@AllArgsConstructor 
+@Getter 
+@Setter 
+public class procedures {
 
     @Id
     @Column(name = "Code", nullable = false)
@@ -19,8 +27,7 @@ public class Procedures {
     @Column(name = "Cost", nullable = false)
     private Float cost;
 
-    public Procedures() {
-    }
+    
 
     public Integer getCode() {
         return code;
