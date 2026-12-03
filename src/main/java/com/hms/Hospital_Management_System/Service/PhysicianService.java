@@ -1,11 +1,12 @@
 
-package com.hms.Hospital_Management_System.service;
+package com.hms.Hospital_Management_System.Service;
 
-import com.hms.Hospital_Management_System.entity.Physician;
-import com.hms.Hospital_Management_System.repository.PhysicianRepository;
+import com.hms.Hospital_Management_System.Entity.Physician;
+import com.hms.Hospital_Management_System.Repository.PhysicianRepository;
 
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PhysicianService {
@@ -23,10 +24,8 @@ public class PhysicianService {
     }
 
     // Get physician by EmployeeID
-    public Physician getPhysicianById(Integer id) {
-        return physicianRepository.findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Physician not found: " + id));
+    public Optional<Physician> getPhysicianById(Integer id) {
+        return physicianRepository.findById(id);
     }
 
     // Add new physician
@@ -40,23 +39,20 @@ public class PhysicianService {
     }
 
     // Update existing physician
-    public Physician updatePhysician(
+    public Optional<Physician> updatePhysician(
             Integer id, Physician updatedPhysician) {
 
-        Physician existing = getPhysicianById(id);
-
-        existing.setName(updatedPhysician.getName());
-        existing.setPosition(updatedPhysician.getPosition());
-        existing.setSsn(updatedPhysician.getSsn());
-
-        return physicianRepository.save(existing);
+        return physicianRepository.findById(id).map(existing -> {
+            existing.setName(updatedPhysician.getName());
+            existing.setPosition(updatedPhysician.getPosition());
+            existing.setSsn(updatedPhysician.getSsn());
+            return physicianRepository.save(existing);
+        });
     }
 
     // Delete physician
     public void deletePhysician(Integer id) {
 
-        Physician existing = getPhysicianById(id);
-
-        physicianRepository.delete(existing);
+        physicianRepository.findById(id).ifPresent(physicianRepository::delete);
     }
 }
