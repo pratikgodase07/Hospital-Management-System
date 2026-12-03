@@ -13,5 +13,6 @@ public interface ProceduresRepository
     Page<Procedures> findByNameContainingIgnoreCase(String name, Pageable pageable);
 
     Page<Procedures> findByCost(Float cost, Pageable pageable);
+    boolean existsByName(String name);
 
 }

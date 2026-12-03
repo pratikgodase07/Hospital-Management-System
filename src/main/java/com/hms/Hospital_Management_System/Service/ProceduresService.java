@@ -51,6 +51,13 @@ public Procedures getProcedureById(Integer code) {
                 .orElseThrow(() ->
                         new RuntimeException("Procedure not found"));
     }
+    public Procedures addProcedure(Procedures procedure) {
+        if (repository.existsByName(procedure.getName())) {
+            throw new RuntimeException("Procedure already exists");
+        }
+        return repository.save(procedure);
+    }
+    
 
 
 }
