@@ -52,12 +52,23 @@ public Procedures getProcedureById(Integer code) {
                         new RuntimeException("Procedure not found"));
     }
     public Procedures addProcedure(Procedures procedure) {
-        if (repository.existsByName(procedure.getName())) {
+        if (repository.existsByName(procedure.getName())||repository.existsById(procedure.getCode())) {
             throw new RuntimeException("Procedure already exists");
         }
         return repository.save(procedure);
     }
     
+    
+
+    public Procedures updateProcedure(Integer code, Procedures updated) {
+        Procedures existing = repository.findById(code)
+            .orElseThrow(() -> new RuntimeException("Procedure not found with code " + code));
+
+        existing.setName(updated.getName());
+        existing.setCost(updated.getCost());
+
+        return repository.save(existing);
+    }
 
 
 }

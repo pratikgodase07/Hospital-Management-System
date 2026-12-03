@@ -14,5 +14,6 @@ public interface ProceduresRepository
 
     Page<Procedures> findByCost(Float cost, Pageable pageable);
     boolean existsByName(String name);
+    boolean existsById(Integer code);
 
 }

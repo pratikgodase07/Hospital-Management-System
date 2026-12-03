@@ -14,6 +14,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -56,4 +57,11 @@ public Page<Procedures> searchProcedures(
     public Procedures addProcedure(@RequestBody Procedures procedure) {
         return service.addProcedure(procedure);
     }
+    @PutMapping("/{code}")
+    public Procedures updateProcedure(
+            @PathVariable Integer code,
+            @RequestBody Procedures procedure) {
+        return service.updateProcedure(code, procedure);
+    } 
+    
 }
