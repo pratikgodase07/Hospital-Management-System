@@ -1,4 +1,4 @@
-package com.hms.Hospital_Management_System.Model;
+package com.hms.Hospital_Management_System.Entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

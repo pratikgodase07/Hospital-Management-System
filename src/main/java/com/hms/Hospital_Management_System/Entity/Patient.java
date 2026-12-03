@@ -1,5 +1,5 @@
 
-package com.hms_backend.patient;
+package com.hms.Hospital_Management_System.Entity;
 
 import jakarta.persistence.*;
 

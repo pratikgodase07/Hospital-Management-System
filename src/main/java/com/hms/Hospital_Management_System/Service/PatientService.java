@@ -1,6 +1,7 @@
+package com.hms.Hospital_Management_System.Service;
 
-package com.hms_backend.patient;
-
+import com.hms.Hospital_Management_System.Entity.Patient;
+import com.hms.Hospital_Management_System.Repository.PatientRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -19,8 +20,7 @@ public class PatientService {
 
     public Patient getPatientById(Integer ssn) {
         return patientRepository.findById(ssn)
-                .orElseThrow(() ->
-                        new RuntimeException("Patient not found: " + ssn));
+                .orElseThrow(() -> new RuntimeException("Patient not found: " + ssn));
     }
 
     public Patient addPatient(Patient patient) {
@@ -32,18 +32,11 @@ public class PatientService {
 
     public Patient updatePatient(Integer ssn, Patient updatedPatient) {
         Patient existing = getPatientById(ssn);
-
         existing.setName(updatedPatient.getName());
         existing.setAddress(updatedPatient.getAddress());
         existing.setPhone(updatedPatient.getPhone());
         existing.setInsuranceId(updatedPatient.getInsuranceId());
         existing.setPcp(updatedPatient.getPcp());
-
         return patientRepository.save(existing);
-    }
-
-    public void deletePatient(Integer ssn) {
-        Patient existing = getPatientById(ssn);
-        patientRepository.delete(existing);
     }
 }
