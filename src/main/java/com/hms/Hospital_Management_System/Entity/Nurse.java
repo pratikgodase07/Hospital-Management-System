@@ -1,13 +1,12 @@
-package com.hms.Hospital_Management_System.entity;
 
-import com.hms.Hospital_Management_System.entity.Nurse;
+package com.hms.Hospital_Management_System.Entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "nurse")
+@Table(name = "Nurse")
 public class Nurse {
 
     @Id
@@ -22,8 +21,7 @@ public class Nurse {
     }
 
     public Nurse(Integer employeeID, String name,
-                 String position, Boolean registered,
-                 Integer ssn) {
+                 String position, Boolean registered, Integer ssn) {
         this.employeeID = employeeID;
         this.name = name;
         this.position = position;
@@ -54,6 +52,7 @@ public class Nurse {
     public void setPosition(String position) {
         this.position = position;
     }
+
 
     public Boolean getRegistered() {
         return registered;
