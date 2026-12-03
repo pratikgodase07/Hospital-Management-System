@@ -1,5 +1,6 @@
 package com.hms.Hospital_Management_System.Controller;
-import com.hms.Hospital_Management_System.Entity.Procedures;
+import com.hms.Hospital_Management_System.DTO.ProceduresDTO;
+//import com.hms.Hospital_Management_System.Entity.Procedures;
 import com.hms.Hospital_Management_System.Service.ProceduresService;
 
 import lombok.AllArgsConstructor;
@@ -19,9 +20,15 @@ public class ProceduresController {
     
 
     
-    // Get all procedures
-    @GetMapping
+    
+   /*  @GetMapping
     public List<Procedures> getAllProcedures() {
         return service.getAllProcedures();
+    }*/
+   @GetMapping
+    public List<ProceduresDTO> getAllProcedures() {
+        return service.getAllProcedures();
     }
+
+    
 }
