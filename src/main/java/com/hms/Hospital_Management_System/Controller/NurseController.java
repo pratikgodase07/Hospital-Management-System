@@ -1,6 +1,7 @@
 
 package com.hms.Hospital_Management_System.Controller;
 
+import com.hms.Hospital_Management_System.DTO.NurseResponseDTO;
 import com.hms.Hospital_Management_System.Entity.Nurse;
 import com.hms.Hospital_Management_System.Service.NurseService;
 
@@ -27,15 +28,15 @@ public class NurseController {
         return new ResponseEntity<>(savedNurse, HttpStatus.CREATED);
     }
 
-    // GET - Get All Nurses
+ // GET - Get All Nurses (DTO)
     @GetMapping
-    public ResponseEntity<List<Nurse>> getAllNurses() {
+    public ResponseEntity<List<NurseResponseDTO>> getAllNurses() {
         return ResponseEntity.ok(nurseService.getAllNurses());
     }
-
+    
     // GET - Get Nurse By ID
     @GetMapping("/{id}")
-    public ResponseEntity<Nurse> getNurseById(@PathVariable Integer id) {
+    public ResponseEntity<NurseResponseDTO> getNurseById(@PathVariable Integer id) {
         return ResponseEntity.ok(nurseService.getNurseById(id));
     }
 

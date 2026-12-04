@@ -1,8 +1,12 @@
+
 package com.hms.Hospital_Management_System.Controller;
 
 import com.hms.Hospital_Management_System.Entity.Patient;
+import com.hms.Hospital_Management_System.DTO.PatientResponseDTO;
 import com.hms.Hospital_Management_System.Service.PatientService;
+
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -15,23 +19,28 @@ public class PatientController {
         this.service = service;
     }
 
+    // GET All Patients - DTO
     @GetMapping
-    public List<Patient> getAllPatients() {
+    public List<PatientResponseDTO> getAllPatients() {
         return service.getAllPatients();
     }
 
+    // GET Patient By SSN - DTO
     @GetMapping("/{id}")
-    public Patient getPatientById(@PathVariable Integer id) {
+    public PatientResponseDTO getPatientById(@PathVariable Integer id) {
         return service.getPatientById(id);
     }
 
+    // POST - Original Entity
     @PostMapping
     public Patient addPatient(@RequestBody Patient patient) {
         return service.addPatient(patient);
     }
 
+    // PUT - Original Entity
     @PutMapping("/{id}")
-    public Patient updatePatient(@PathVariable Integer id, @RequestBody Patient patient) {
+    public Patient updatePatient(@PathVariable Integer id,
+                                 @RequestBody Patient patient) {
         return service.updatePatient(id, patient);
     }
 }

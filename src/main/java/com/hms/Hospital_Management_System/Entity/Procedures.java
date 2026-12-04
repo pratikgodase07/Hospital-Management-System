@@ -1,3 +1,4 @@
+
 package com.hms.Hospital_Management_System.Entity;
 
 import jakarta.persistence.Column;
@@ -5,23 +6,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-
 @Entity
 @Table(name = "Procedures")
-=======
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-@Entity
-@NoArgsConstructor
-@AllArgsConstructor
-@Getter 
-@Setter
-@Table(name = "Procedures")
-
->>>>>>> origin/Adarsh-Procedures
 public class Procedures {
 
     @Id
@@ -34,10 +20,18 @@ public class Procedures {
     @Column(name = "Cost", nullable = false)
     private Float cost;
 
-<<<<<<< HEAD
+    // Default constructor
     public Procedures() {
     }
 
+    // Parameterized constructor
+    public Procedures(Integer code, String name, Float cost) {
+        this.code = code;
+        this.name = name;
+        this.cost = cost;
+    }
+
+    // Getters and Setters
     public Integer getCode() {
         return code;
     }
@@ -61,5 +55,4 @@ public class Procedures {
     public void setCost(Float cost) {
         this.cost = cost;
     }
-
 }

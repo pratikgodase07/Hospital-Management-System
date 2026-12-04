@@ -2,10 +2,13 @@
 package com.hms.Hospital_Management_System.Service;
 
 import com.hms.Hospital_Management_System.Entity.Nurse;
+import com.hms.Hospital_Management_System.DTO.NurseResponseDTO;
 import com.hms.Hospital_Management_System.Repository.NurseRepository;
 
 import org.springframework.stereotype.Service;
+
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class NurseService {
@@ -16,30 +19,46 @@ public class NurseService {
         this.nurseRepository = nurseRepository;
     }
 
-    // POST - Add Nurse
+    // Convert Nurse Entity into DTO
+    private NurseResponseDTO convertToDTO(Nurse nurse) {
+        return new NurseResponseDTO(
+                nurse.getName(),
+                nurse.getPosition(),
+                nurse.getRegistered()
+        );
+    }
+
+    // POST - Add Nurse (Original Entity)
     public Nurse addNurse(Nurse nurse) {
         if (nurseRepository.existsById(nurse.getEmployeeID())) {
             throw new RuntimeException("Nurse already exists");
         }
+
         return nurseRepository.save(nurse);
     }
 
-    // GET - Get All Nurses
-    public List<Nurse> getAllNurses() {
-        return nurseRepository.findAll();
+    // GET - Get All Nurses (DTO)
+    public List<NurseResponseDTO> getAllNurses() {
+        return nurseRepository.findAll()
+                .stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
     }
 
-    // GET - Get Nurse By ID
-    public Nurse getNurseById(Integer id) {
-        return nurseRepository.findById(id)
+    // GET - Get Nurse By ID (DTO)
+    public NurseResponseDTO getNurseById(Integer id) {
+        Nurse nurse = nurseRepository.findById(id)
                 .orElseThrow(() ->
                         new RuntimeException("Nurse not found with ID: " + id));
+
+        return convertToDTO(nurse);
     }
 
-    // PUT - Update Nurse
+    // PUT - Update Nurse (Original Entity)
     public Nurse updateNurse(Integer id, Nurse updatedNurse) {
-
-        Nurse existingNurse = getNurseById(id);
+        Nurse existingNurse = nurseRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Nurse not found with ID: " + id));
 
         existingNurse.setName(updatedNurse.getName());
         existingNurse.setPosition(updatedNurse.getPosition());
