@@ -1,18 +1,19 @@
 package com.hms.Hospital_Management_System.Repository;
 import com.hms.Hospital_Management_System.Entity.Procedures;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
 
 public interface ProceduresRepository
         extends JpaRepository<Procedures, Integer> {
 
-                Page<Procedures> findByNameContainingIgnoreCaseAndCost(String name, Float cost, Pageable pageable);
+    List<Procedures> findByNameContainingIgnoreCaseAndCost(String name, Float cost);
 
-    Page<Procedures> findByNameContainingIgnoreCase(String name, Pageable pageable);
+    List<Procedures> findByNameContainingIgnoreCase(String name);
 
-    Page<Procedures> findByCost(Float cost, Pageable pageable);
+    List<Procedures> findByCost(Float cost);
     boolean existsByName(String name);
     boolean existsById(Integer code);
 
