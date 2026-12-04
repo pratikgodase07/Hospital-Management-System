@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.hms.Hospital_Management_System.DTO.ProceduresDTO;
 import com.hms.Hospital_Management_System.Entity.Procedures;
-//import com.hms.Hospital_Management_System.Entity.Procedures;
+import com.hms.Hospital_Management_System.Entity.Procedures;
 import com.hms.Hospital_Management_System.Repository.ProceduresRepository;
 
 import lombok.AllArgsConstructor;
@@ -51,6 +51,9 @@ public Procedures getProcedureById(Integer code) {
                 .orElseThrow(() ->
                         new RuntimeException("Procedure not found"));
     }
+public Procedures addProcedure(Procedures procedure) {
+    return repository.save(procedure);
+}
 
 
 }

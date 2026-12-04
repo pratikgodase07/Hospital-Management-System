@@ -4,6 +4,9 @@ import com.hms.Hospital_Management_System.Entity.Procedures;
 //import com.hms.Hospital_Management_System.Entity.Procedures;
 import com.hms.Hospital_Management_System.Service.ProceduresService;
 
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 import lombok.AllArgsConstructor;
 
 import java.util.List;
@@ -19,6 +22,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/procedures")
+
+
 @AllArgsConstructor
 public class ProceduresController {
 
@@ -50,4 +55,9 @@ public Page<Procedures> searchProcedures(
     public Procedures getProcedureById(@PathVariable Integer code) {
         return service.getProcedureById(code);
     }
+
+@PostMapping
+public Procedures addProcedure(@RequestBody Procedures procedure) {
+    return service.addProcedure(procedure);
+}
 }
