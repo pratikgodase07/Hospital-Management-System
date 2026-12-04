@@ -3,6 +3,7 @@ package com.hms.Hospital_Management_System.Controller;
 
 import com.hms.Hospital_Management_System.Service.PhysicianService;
 import com.hms.Hospital_Management_System.Entity.Physician;
+import com.hms.Hospital_Management_System.DTO.PhysicianResponseDTO;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +23,7 @@ public class PhysicianController {
 
     // GET - All physicians
     @GetMapping
-    public ResponseEntity<List<Physician>> getAllPhysicians() {
+    public ResponseEntity<List<PhysicianResponseDTO>> getAllPhysicians() {
 
         return ResponseEntity.ok(
                 physicianService.getAllPhysicians());
@@ -30,7 +31,7 @@ public class PhysicianController {
 
     // GET - Physician by EmployeeID
     @GetMapping("/{id}")
-    public ResponseEntity<Physician> getPhysicianById(
+    public ResponseEntity<PhysicianResponseDTO> getPhysicianById(
             @PathVariable Integer id) {
 
         return physicianService.getPhysicianById(id)
@@ -40,10 +41,10 @@ public class PhysicianController {
 
     // POST - Add physician
     @PostMapping
-    public ResponseEntity<Physician> addPhysician(
+    public ResponseEntity<PhysicianResponseDTO> addPhysician(
             @RequestBody Physician physician) {
 
-        Physician savedPhysician =
+        PhysicianResponseDTO savedPhysician =
                 physicianService.addPhysician(physician);
 
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -52,7 +53,7 @@ public class PhysicianController {
 
     // PUT - Update physician
     @PutMapping("/{id}")
-    public ResponseEntity<Physician> updatePhysician(
+    public ResponseEntity<PhysicianResponseDTO> updatePhysician(
             @PathVariable Integer id,
             @RequestBody Physician physician) {
 
