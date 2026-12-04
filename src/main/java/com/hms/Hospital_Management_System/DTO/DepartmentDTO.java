@@ -1,14 +1,16 @@
 package com.hms.Hospital_Management_System.DTO;
 
-import jakarta.persistence.Column;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 
-@AllArgsConstructor 
+@AllArgsConstructor
+@Getter
+@Setter
 public class DepartmentDTO {
-    @Column(name = "Name", nullable = false, length = 30)
-    private String name;
 
-    @Column(name = "Head", nullable = false)
+    private String name;
     private Integer head;
+
 
 }
