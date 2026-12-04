@@ -5,8 +5,23 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+
 @Entity
 @Table(name = "Procedures")
+=======
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter 
+@Setter
+@Table(name = "Procedures")
+
+>>>>>>> origin/Adarsh-Procedures
 public class Procedures {
 
     @Id
@@ -19,6 +34,7 @@ public class Procedures {
     @Column(name = "Cost", nullable = false)
     private Float cost;
 
+<<<<<<< HEAD
     public Procedures() {
     }
 
@@ -45,4 +61,5 @@ public class Procedures {
     public void setCost(Float cost) {
         this.cost = cost;
     }
+
 }
