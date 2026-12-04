@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+
+import com.hms.Hospital_Management_System.DTO.DepartmentDTO;
 import com.hms.Hospital_Management_System.Entity.Department;
 import com.hms.Hospital_Management_System.Service.DepartmentService;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -24,7 +26,7 @@ public class DepartmentController {
     
     // Get all departments
 @GetMapping
-    public List<Department> getAllDepartments() {
+    public List<DepartmentDTO> getAllDepartments() {
         return service.getAllDepartments();
     }
 
