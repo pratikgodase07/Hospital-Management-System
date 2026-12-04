@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <div class="logo-icon">✚</div>
+        <span>HMS Portal</span>
+    </div>
+    <div class="nav-tag"><span class="pulse-dot"></span>Backend APIs live</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Hospital <em>Management</em> System</h1>
+
+        <!-- ECG line: draws itself once on page load -->
+        <svg class="ecg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
+            <path class="ecg-line"
+                  d="M0 40 H200 L220 40 L232 14 L248 66 L262 26 L274 40 H340 L352 40 L364 8 L380 72 L394 30 L404 40 H600"/>
+        </svg>
+
+        <p>
+            One platform for physicians, nurses, patients, procedures and departments.
+
+        </p>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <h2>Meet our development team</h2>
+            <span>5 modules</span>
+        </div>
+
+        <div class="members-grid">
+
+            <a href="/api/physicians" class="member-card">
+                <div class="member-photo">
+                    <div class="photo-crop"><img th:src="@{/images/bhumi.jpeg}" alt="Bhumi Kamble" class="face-bhumi"></div>
+                </div>
+                <h3>Bhumi Kamble</h3>
+                <span class="member-role">Physician Module</span>
+                <span class="member-action">Explore API <i>→</i></span>
+            </a>
+
+            <a href="/api/nurses" class="member-card">
+                <div class="member-photo">
+                    <div class="photo-crop"><img th:src="@{/images/srushti.jpeg}" alt="Srushti Boraste" class="face-srushti"></div>
+                </div>
+                <h3>Srushti Borsate</h3>
+                <span class="member-role">Nurse Module</span>
+                <span class="member-action">Explore API <i>→</i></span>
+            </a>
+
+            <a href="/api/patient" class="member-card">
+                <div class="member-photo">
+                    <div class="photo-crop"><img th:src="@{/images/pratik.jpeg}" alt="Pratik Godase" class="face-pratik"></div>
+                </div>
+                <h3>Pratik Godase</h3>
+                <span class="member-role">Patient Module</span>
+                <span class="member-action">Explore API <i>→</i></span>
+            </a>
+
+            <a href="/api/procedures" class="member-card">
+                <div class="member-photo">
+                    <div class="photo-crop"><img th:src="@{/images/adarsh.jpeg}" alt="Adarsh A" class="face-adarsh"></div>
+                </div>
+                <h3>Adarsh A</h3>
+                <span class="member-role">Procedure Module</span>
+                <span class="member-action">Explore API <i>→</i></span>
+            </a>
+
+            <a href="/api/departments" class="member-card">
+                <div class="member-photo">
+                    <div class="photo-crop"><img th:src="@{/images/yashwant.png}" alt="Yashwant Bandaru" class="face-yashwant"></div>
+                </div>
+                <h3>Yashwant Bandaru</h3>
+                <span class="member-role">Department Module</span>
+                <span class="member-action">Explore API <i>→</i></span>
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    Hospital Management System | Backend Development Project
+</footer>
+
+</body>
+</html>
