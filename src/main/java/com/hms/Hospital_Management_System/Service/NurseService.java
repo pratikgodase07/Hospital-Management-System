@@ -3,7 +3,6 @@ package com.hms.Hospital_Management_System.Service;
 
 import com.hms.Hospital_Management_System.Entity.Nurse;
 import com.hms.Hospital_Management_System.Repository.NurseRepository;
-import com.hms.Hospital_Management_System.DTO.NurseResponseDTO;
 
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -25,17 +24,9 @@ public class NurseService {
         return nurseRepository.save(nurse);
     }
 
-    // GET - Get All Nurses (DTO - Hide Employee ID and SSN)
-    public List<NurseResponseDTO> getAllNurses() {
-
-        return nurseRepository.findAll()
-                .stream()
-                .map(nurse -> new NurseResponseDTO(
-                        nurse.getName(),
-                        nurse.getPosition(),
-                        nurse.getRegistered()
-                ))
-                .toList();
+    // GET - Get All Nurses
+    public List<Nurse> getAllNurses() {
+        return nurseRepository.findAll();
     }
 
     // GET - Get Nurse By ID

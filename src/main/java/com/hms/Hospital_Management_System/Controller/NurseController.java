@@ -2,7 +2,6 @@
 package com.hms.Hospital_Management_System.Controller;
 
 import com.hms.Hospital_Management_System.Entity.Nurse;
-import com.hms.Hospital_Management_System.DTO.NurseResponseDTO;
 import com.hms.Hospital_Management_System.Service.NurseService;
 
 import org.springframework.http.HttpStatus;
@@ -28,9 +27,9 @@ public class NurseController {
         return new ResponseEntity<>(savedNurse, HttpStatus.CREATED);
     }
 
-    // GET - Get All Nurses (Hide Employee ID and SSN)
+    // GET - Get All Nurses
     @GetMapping
-    public ResponseEntity<List<NurseResponseDTO>> getAllNurses() {
+    public ResponseEntity<List<Nurse>> getAllNurses() {
         return ResponseEntity.ok(nurseService.getAllNurses());
     }
 
