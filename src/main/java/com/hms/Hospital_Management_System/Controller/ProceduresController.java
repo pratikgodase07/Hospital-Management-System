@@ -35,16 +35,13 @@ public class ProceduresController {
     public List<ProceduresDTO> getAllProcedures() {
         return service.getAllProcedures();
     }
-@GetMapping("/pages")
-public Page<Procedures> searchProcedures(
-        @RequestParam(required = false) String name,
-        @RequestParam(required = false) Float cost,
-        @RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "5") int size) {
+    @GetMapping("/search")
+    public List<Procedures> searchProcedures(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) Float cost) {
 
-    Pageable pageable = PageRequest.of(page, size);
-    return service.searchProcedures(name, cost, pageable);
-}
+        return service.searchProcedures(name, cost);
+    }
     
 @GetMapping("/{code}")
     public Procedures getProcedureById(@PathVariable Integer code) {
