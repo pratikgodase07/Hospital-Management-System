@@ -2,14 +2,11 @@
 package com.hms.Hospital_Management_System.Service;
 
 import java.util.List;
-
 import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
-
 import com.hms.Hospital_Management_System.Entity.Department;
 import com.hms.Hospital_Management_System.Repository.DepartmentRepository;
-
 import lombok.AllArgsConstructor;
 
 @Service
@@ -18,12 +15,19 @@ public class DepartmentService {
 
     private final DepartmentRepository repository;
 
-    
+    // Get all departments
     public List<Department> getAllDepartments() {
         return repository.findAll();
     }
 
+    // Get department by ID
+    public Department getDepartmentById(Integer id) {
+        return repository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Department not found"));
+    }
 
+    // Add department
     public Department addDepartment(Department department) {
 
         if (department.getDepartmentId() == null) {
@@ -33,18 +37,30 @@ public class DepartmentService {
 
         if (repository.existsById(department.getDepartmentId())) {
             throw new ResponseStatusException(
-                HttpStatus.CONFLICT, "Department already exists");
+                HttpStatus.CONFLICT, "Department ID already exists");
+        }
+
+        // Check duplicate department name
+        if (repository.existsByName(department.getName())) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT, "Department name already exists");
         }
 
         return repository.save(department);
     }
 
-
+    // Update department
     public Department updateDepartment(Integer id, Department department) {
 
-        Department existing = repository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Department not found"));
+        Department existing = getDepartmentById(id);
+
+        // Check duplicate name excluding current department
+        if (repository.existsByNameAndDepartmentIdNot(
+                department.getName(), id)) {
+
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT, "Department name already exists");
+        }
 
         existing.setName(department.getName());
         existing.setHead(department.getHead());
@@ -52,14 +68,13 @@ public class DepartmentService {
         return repository.save(existing);
     }
 
-
+    // Delete department
     public void deleteDepartment(Integer id) {
 
-        Department existing = repository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Department not found"));
+        Department existing = getDepartmentById(id);
 
         repository.delete(existing);
     }
 }
+
 

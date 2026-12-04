@@ -23,18 +23,18 @@ public class DepartmentController {
     private final DepartmentService service;
     
     // Get all departments
-    @GetMapping
+@GetMapping
     public List<Department> getAllDepartments() {
         return service.getAllDepartments();
     }
 
 @PostMapping
 public Department addDepartment(@RequestBody Department department) {
+   
     return service.addDepartment(department);
 }
 @PutMapping("/{id}")
-public Department updateDepartment(@PathVariable Integer id,
-                                   @RequestBody Department department) {
+public Department updateDepartment(@PathVariable Integer id, @RequestBody Department department) {
 
     return service.updateDepartment(id, department);
 }
@@ -45,6 +45,4 @@ public String deleteDepartment(@PathVariable Integer id) {
 
     return "Department deleted successfully";
 }
-
-
 }
