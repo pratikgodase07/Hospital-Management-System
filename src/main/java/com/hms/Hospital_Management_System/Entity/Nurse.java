@@ -17,9 +17,11 @@ public class Nurse {
     private Boolean registered;
     private Integer ssn;
 
+    // Default constructor
     public Nurse() {
     }
 
+    // Parameterized constructor
     public Nurse(Integer employeeID, String name,
                  String position, Boolean registered, Integer ssn) {
         this.employeeID = employeeID;
@@ -28,6 +30,8 @@ public class Nurse {
         this.registered = registered;
         this.ssn = ssn;
     }
+
+    // Getters and Setters
 
     public Integer getEmployeeID() {
         return employeeID;
@@ -52,7 +56,6 @@ public class Nurse {
     public void setPosition(String position) {
         this.position = position;
     }
-
 
     public Boolean getRegistered() {
         return registered;
