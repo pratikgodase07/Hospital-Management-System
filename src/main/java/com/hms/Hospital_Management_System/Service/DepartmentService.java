@@ -5,6 +5,8 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+
+import com.hms.Hospital_Management_System.DTO.DepartmentDTO;
 import com.hms.Hospital_Management_System.Entity.Department;
 import com.hms.Hospital_Management_System.Repository.DepartmentRepository;
 import lombok.AllArgsConstructor;
@@ -16,8 +18,11 @@ public class DepartmentService {
     private final DepartmentRepository repository;
 
     // Get all departments
-    public List<Department> getAllDepartments() {
-        return repository.findAll();
+    public List<DepartmentDTO> getAllDepartments() {
+        return repository.findAll()
+        .stream()
+        .map(p -> new DepartmentDTO(p.getName(), p.getHead()))
+        .toList();
     }
 
     // Get department by ID
