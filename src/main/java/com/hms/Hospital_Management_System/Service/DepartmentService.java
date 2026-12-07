@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.jdbc.core.JdbcTemplate;
 import com.hms.Hospital_Management_System.DTO.DepartmentDTO;
 import com.hms.Hospital_Management_System.Entity.Department;
 import com.hms.Hospital_Management_System.Repository.DepartmentRepository;
@@ -16,12 +18,16 @@ import lombok.AllArgsConstructor;
 public class DepartmentService {
 
     private final DepartmentRepository repository;
-
+    private final JdbcTemplate jdbcTemplate;
     // Get all departments
     public List<DepartmentDTO> getAllDepartments() {
         return repository.findAll()
         .stream()
-        .map(p -> new DepartmentDTO(p.getName(), p.getHead()))
+        .map(p -> new DepartmentDTO(
+                p.getDepartmentId(),
+                p.getName(),
+                p.getHead()
+        ))
         .toList();
     }
 
@@ -46,10 +52,11 @@ public class DepartmentService {
         }
 
         // Check duplicate department name
-        if (repository.existsByName(department.getName())) {
+        if(repository.existsByName(department.getName())) {
             throw new ResponseStatusException(
                 HttpStatus.CONFLICT, "Department name already exists");
         }
+        validateDepartmentHead(department.getHead());
 
         return repository.save(department);
     }
@@ -66,19 +73,43 @@ public class DepartmentService {
             throw new ResponseStatusException(
                 HttpStatus.CONFLICT, "Department name already exists");
         }
+        validateDepartmentHead(department.getHead());
 
         existing.setName(department.getName());
         existing.setHead(department.getHead());
+
 
         return repository.save(existing);
     }
 
     // Delete department
+
     public void deleteDepartment(Integer id) {
 
         Department existing = getDepartmentById(id);
 
-        repository.delete(existing);
+        try {
+            repository.delete(existing);
+        } catch (DataIntegrityViolationException e) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Cannot delete department with related records");
+        }
+    }
+
+    // validation
+    private void validateDepartmentHead(Integer headId) {
+
+        String sql = "SELECT COUNT(*) FROM Physician WHERE EmployeeID = ?";
+
+        Integer count = jdbcTemplate.queryForObject(
+                sql, Integer.class, headId);
+
+        if (count == null || count == 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Department head does not exist");
+        }
     }
 }
 

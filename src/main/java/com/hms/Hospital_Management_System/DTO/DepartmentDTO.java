@@ -8,9 +8,10 @@ import lombok.Setter;
 @Getter
 @Setter
 public class DepartmentDTO {
-
+    private Integer departmentId;
     private String name;
     private Integer head;
+
 
 
 }
