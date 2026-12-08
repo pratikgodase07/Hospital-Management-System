@@ -13,18 +13,18 @@ import com.hms.Hospital_Management_System.Repository.ProceduresRepository;
 import lombok.AllArgsConstructor;
 
 @Service
-@AllArgsConstructor 
+@AllArgsConstructor
 
 public class ProceduresService {
 
     private final ProceduresRepository repository;
 
-    
+
 
     /*public List<Procedures> getAllProcedures() {
         return repository.findAll();
     }*/
-     public List<ProceduresDTO> getAllProcedures() {
+    public List<ProceduresDTO> getAllProcedures() {
         return repository.findAll()
                 .stream()
                 .map(p -> new ProceduresDTO(
@@ -49,7 +49,7 @@ public class ProceduresService {
         return repository.findAll();
     }
 
-public Procedures getProcedureById(Integer code) {
+    public Procedures getProcedureById(Integer code) {
         return repository.findById(code)
                 .orElseThrow(() ->
                         new RuntimeException("Procedure not found"));
@@ -60,12 +60,12 @@ public Procedures getProcedureById(Integer code) {
         }
         return repository.save(procedure);
     }
-    
-    
+
+
 
     public Procedures updateProcedure(Integer code, Procedures updated) {
         Procedures existing = repository.findById(code)
-            .orElseThrow(() -> new RuntimeException("Procedure not found with code " + code));
+                .orElseThrow(() -> new RuntimeException("Procedure not found with code " + code));
 
         existing.setName(updated.getName());
         existing.setCost(updated.getCost());

@@ -18,15 +18,15 @@ import org.springframework.web.bind.annotation.*;
 public class ProceduresController {
 
     private final ProceduresService service;
-    
 
-    
-    
-   /*  @GetMapping
-    public List<Procedures> getAllProcedures() {
-        return service.getAllProcedures();
-    }*/
-   @GetMapping
+
+
+
+    /*  @GetMapping
+     public List<Procedures> getAllProcedures() {
+         return service.getAllProcedures();
+     }*/
+    @GetMapping
     public List<ProceduresDTO> getAllProcedures() {
         return service.getAllProcedures();
     }
@@ -37,12 +37,12 @@ public class ProceduresController {
 
         return service.searchProcedures(name, cost);
     }
-    
-@GetMapping("/{code}")
+
+    @GetMapping("/{code}")
     public Procedures getProcedureById(@PathVariable Integer code) {
         return service.getProcedureById(code);
     }
-        @PostMapping
+    @PostMapping
     public Procedures addProcedure(@RequestBody Procedures procedure) {
         return service.addProcedure(procedure);
     }
@@ -51,6 +51,6 @@ public class ProceduresController {
             @PathVariable Integer code,
             @RequestBody Procedures procedure) {
         return service.updateProcedure(code, procedure);
-    } 
-    
+    }
+
 }
