@@ -1,4 +1,3 @@
-
 package com.hms.Hospital_Management_System.Exception;
 
 import org.springframework.http.HttpStatus;
