@@ -1,4 +1,3 @@
-
 package com.hms.Hospital_Management_System.Service;
 
 import com.hms.Hospital_Management_System.Entity.Nurse;
@@ -19,18 +18,21 @@ public class NurseService {
 
     // POST - Add Nurse
     public Nurse addNurse(Nurse nurse) {
+
         if (nurseRepository.existsById(nurse.getEmployeeID())) {
             throw new RuntimeException("Nurse already exists");
         }
+
         return nurseRepository.save(nurse);
     }
 
-    // GET - Get All Nurses (DTO - Hide Employee ID and SSN)
+    // GET - Get All Nurses (Exclude SSN)
     public List<NurseResponseDTO> getAllNurses() {
 
         return nurseRepository.findAll()
                 .stream()
                 .map(nurse -> new NurseResponseDTO(
+                        nurse.getEmployeeID(),
                         nurse.getName(),
                         nurse.getPosition(),
                         nurse.getRegistered()
@@ -40,9 +42,11 @@ public class NurseService {
 
     // GET - Get Nurse By ID
     public Nurse getNurseById(Integer id) {
+
         return nurseRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Nurse not found with ID: " + id));
+                        new RuntimeException(
+                                "Nurse not found with ID: " + id));
     }
 
     // PUT - Update Nurse
@@ -53,7 +57,11 @@ public class NurseService {
         existingNurse.setName(updatedNurse.getName());
         existingNurse.setPosition(updatedNurse.getPosition());
         existingNurse.setRegistered(updatedNurse.getRegistered());
-        existingNurse.setSsn(updatedNurse.getSsn());
+
+        // Preserve existing SSN if no new SSN is provided
+        if (updatedNurse.getSsn() != null) {
+            existingNurse.setSsn(updatedNurse.getSsn());
+        }
 
         return nurseRepository.save(existingNurse);
     }
