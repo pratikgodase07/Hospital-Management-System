@@ -1,4 +1,3 @@
-
 package com.hms.Hospital_Management_System.Service;
 
 import com.hms.Hospital_Management_System.Entity.Physician;
@@ -19,12 +18,21 @@ public class PhysicianService {
         this.physicianRepository = physicianRepository;
     }
 
-    // Convert Entity into DTO
+    // Convert Entity into DTO (SSN is masked, the full SSN is never sent out)
     private PhysicianResponseDTO convertToDTO(Physician physician) {
         return new PhysicianResponseDTO(
+                physician.getEmployeeId(),
                 physician.getName(),
-                physician.getPosition()
+                physician.getPosition(),
+                maskSsn(physician.getSsn())
         );
+    }
+
+    // 111111111 -> ***-**-1111
+    private String maskSsn(Integer ssn) {
+        if (ssn == null) return "***-**-****";
+        String digits = String.format("%09d", ssn);
+        return "***-**-" + digits.substring(5);
     }
 
     // Get all physicians
@@ -53,14 +61,17 @@ public class PhysicianService {
         return convertToDTO(savedPhysician);
     }
 
-    // Update existing physician
+    // Update existing physician (SSN changes only when a new one is sent)
     public Optional<PhysicianResponseDTO> updatePhysician(
             Integer id, Physician updatedPhysician) {
 
         return physicianRepository.findById(id).map(existing -> {
             existing.setName(updatedPhysician.getName());
             existing.setPosition(updatedPhysician.getPosition());
-            existing.setSsn(updatedPhysician.getSsn());
+
+            if (updatedPhysician.getSsn() != null) {
+                existing.setSsn(updatedPhysician.getSsn());
+            }
 
             Physician savedPhysician = physicianRepository.save(existing);
 
