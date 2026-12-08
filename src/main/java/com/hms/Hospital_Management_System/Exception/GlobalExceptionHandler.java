@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/Pratik-Patient
 package com.hms.Hospital_Management_System.Exception;
 
 import org.springframework.http.HttpStatus;
@@ -5,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+<<<<<<< HEAD
 import java.util.Map;
 
 @RestControllerAdvice
@@ -34,3 +39,17 @@ public class GlobalExceptionHandler {
                 ));
     }
 }
+=======
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<String> handleNotFound(
+            ResourceNotFoundException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(ex.getMessage());
+    }
+}
+>>>>>>> origin/Pratik-Patient
