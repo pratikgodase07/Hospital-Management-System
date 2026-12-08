@@ -30,12 +30,13 @@ public class NurseController {
 
     // POST - Add Nurse
     @PostMapping
-    public ResponseEntity<Nurse> addNurse(@RequestBody Nurse nurse) {
+    public ResponseEntity<NurseResponseDTO> addNurse(
+            @RequestBody Nurse nurse) {
 
         Nurse savedNurse = nurseService.addNurse(nurse);
 
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(savedNurse);
+                .body(toDTO(savedNurse));
     }
 
     // GET - Get All Nurses
@@ -47,20 +48,23 @@ public class NurseController {
 
     // GET - Get Nurse By ID
     @GetMapping("/{id}")
-    public ResponseEntity<Nurse> getNurseById(
+    public ResponseEntity<NurseResponseDTO> getNurseById(
             @PathVariable("id") Integer id) {
 
-        return ResponseEntity.ok(nurseService.getNurseById(id));
+        Nurse nurse = nurseService.getNurseById(id);
+
+        return ResponseEntity.ok(toDTO(nurse));
     }
 
     // PUT - Update Nurse
     @PutMapping("/{id}")
-    public ResponseEntity<Nurse> updateNurse(
+    public ResponseEntity<NurseResponseDTO> updateNurse(
             @PathVariable("id") Integer id,
             @RequestBody Nurse nurse) {
 
-        return ResponseEntity.ok(
-                nurseService.updateNurse(id, nurse));
+        Nurse updatedNurse = nurseService.updateNurse(id, nurse);
+
+        return ResponseEntity.ok(toDTO(updatedNurse));
     }
 
     // GET - Nurse Associations
@@ -75,5 +79,16 @@ public class NurseController {
                                         "Nurse not found with ID: " + id));
 
         return ResponseEntity.ok(response);
+    }
+
+    // Convert Nurse Entity into Response DTO
+    private NurseResponseDTO toDTO(Nurse nurse) {
+
+        return new NurseResponseDTO(
+                nurse.getEmployeeID(),
+                nurse.getName(),
+                nurse.getPosition(),
+                nurse.getRegistered()
+        );
     }
 }
