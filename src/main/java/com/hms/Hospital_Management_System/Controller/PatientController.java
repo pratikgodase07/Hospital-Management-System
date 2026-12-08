@@ -2,7 +2,9 @@
 package com.hms.Hospital_Management_System.Controller;
 
 import com.hms.Hospital_Management_System.Entity.Patient;
+import com.hms.Hospital_Management_System.DTO.PatientAssociationsResponse;
 import com.hms.Hospital_Management_System.DTO.PatientResponseDTO;
+import com.hms.Hospital_Management_System.Service.PatientAssociationService;
 import com.hms.Hospital_Management_System.Service.PatientService;
 
 import org.springframework.web.bind.annotation.*;
@@ -43,4 +45,25 @@ public class PatientController {
                                  @RequestBody Patient patient) {
         return service.updatePatient(id, patient);
     }
+    
+    @RestController
+    @RequestMapping("/api/patients")
+    public class PatientAssociationController {
+
+        private final PatientAssociationService associationService;
+
+        public PatientAssociationController(
+                PatientAssociationService associationService) {
+
+            this.associationService = associationService;
+        }
+
+        @GetMapping("/{patientId}/associations")
+        public PatientAssociationsResponse getPatientAssociations(
+                @PathVariable Integer patientId) {
+
+            return associationService.getAssociations(patientId);
+        }
+    }
+
 }
