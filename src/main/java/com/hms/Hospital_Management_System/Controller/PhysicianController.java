@@ -3,13 +3,9 @@ package com.hms.Hospital_Management_System.Controller;
 
 import com.hms.Hospital_Management_System.Service.PhysicianService;
 import com.hms.Hospital_Management_System.Service.PhysicianAssociationService;
-
 import com.hms.Hospital_Management_System.Entity.Physician;
-
 import com.hms.Hospital_Management_System.DTO.PhysicianResponseDTO;
 import com.hms.Hospital_Management_System.DTO.PhysicianAssociationsResponse;
-
-import com.hms.Hospital_Management_System.Exception.ResourceNotFoundException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,7 +31,6 @@ public class PhysicianController {
     // GET - All physicians
     @GetMapping
     public ResponseEntity<List<PhysicianResponseDTO>> getAllPhysicians() {
-
         return ResponseEntity.ok(
                 physicianService.getAllPhysicians());
     }
@@ -45,14 +40,19 @@ public class PhysicianController {
     public ResponseEntity<PhysicianResponseDTO> getPhysicianById(
             @PathVariable Integer id) {
 
-        PhysicianResponseDTO physician = physicianService
-                .getPhysicianById(id)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException(
-                                "Physician not found with EmployeeID: " + id
-                        ));
+        return physicianService.getPhysicianById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
 
-        return ResponseEntity.ok(physician);
+    // GET - Physician associated data
+    @GetMapping("/{id}/associations")
+    public ResponseEntity<PhysicianAssociationsResponse> getAssociations(
+            @PathVariable Integer id) {
+
+        return physicianAssociationService.getAssociations(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     // POST - Add physician
@@ -73,30 +73,8 @@ public class PhysicianController {
             @PathVariable Integer id,
             @RequestBody Physician physician) {
 
-        PhysicianResponseDTO updatedPhysician = physicianService
-                .updatePhysician(id, physician)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException(
-                                "Physician not found with EmployeeID: " + id
-                        ));
-
-        return ResponseEntity.ok(updatedPhysician);
+        return physicianService.updatePhysician(id, physician)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
-
-
-    // GET - Physician associations
-    @GetMapping("/{id}/associations")
-    public ResponseEntity<PhysicianAssociationsResponse> getAssociations(
-            @PathVariable Integer id) {
-
-        PhysicianAssociationsResponse response =
-                physicianAssociationService.getAssociations(id)
-                        .orElseThrow(() ->
-                                new ResourceNotFoundException(
-                                        "Physician not found with EmployeeID: " + id
-                                ));
-
-        return ResponseEntity.ok(response);
-    }
-
 }

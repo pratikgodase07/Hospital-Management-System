@@ -4,15 +4,19 @@ package com.hms.Hospital_Management_System.Entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
-import lombok.AllArgsConstructor;
+import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.NoArgsConstructor;
+
+import java.util.List;
+import java.util.ArrayList;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "Department")
 @NoArgsConstructor
-@AllArgsConstructor
 @Getter
 @Setter
 public class Department {
@@ -32,5 +36,27 @@ public class Department {
     @Column(name = "Head", nullable = false)
     private Integer head;
 
-}
+    // Associated physicians
+    @JsonIgnore
+    @Setter(AccessLevel.NONE)
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "Affiliated_With",
+            joinColumns = @JoinColumn(
+                    name = "Department",
+                    referencedColumnName = "DepartmentID"
+            ),
+            inverseJoinColumns = @JoinColumn(
+                    name = "Physician",
+                    referencedColumnName = "EmployeeID"
+            )
+    )
+    private List<Physician> physicians = new ArrayList<>();
 
+    // Constructor
+    public Department(Integer departmentId, String name, Integer head) {
+        this.departmentId = departmentId;
+        this.name = name;
+        this.head = head;
+    }
+}

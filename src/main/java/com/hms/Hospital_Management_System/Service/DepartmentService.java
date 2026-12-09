@@ -2,15 +2,24 @@
 package com.hms.Hospital_Management_System.Service;
 
 import java.util.List;
+import java.util.Comparator;
+
 import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
-
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.hms.Hospital_Management_System.DTO.DepartmentDTO;
+import com.hms.Hospital_Management_System.DTO.DepartmentAssociationsResponse;
+import com.hms.Hospital_Management_System.DTO.DepartmentAssociationsResponse.PhysicianInfo;
+
 import com.hms.Hospital_Management_System.Entity.Department;
+import com.hms.Hospital_Management_System.Entity.Physician;
+
 import com.hms.Hospital_Management_System.Repository.DepartmentRepository;
+import com.hms.Hospital_Management_System.Repository.PhysicianRepository;
+
 import lombok.AllArgsConstructor;
 
 @Service
@@ -18,99 +27,157 @@ import lombok.AllArgsConstructor;
 public class DepartmentService {
 
     private final DepartmentRepository repository;
-    private final JdbcTemplate jdbcTemplate;
-    // Get all departments
+    private final PhysicianRepository physicianRepository;
+
+    // 1. Get all departments
     public List<DepartmentDTO> getAllDepartments() {
+
         return repository.findAll()
-        .stream()
-        .map(p -> new DepartmentDTO(
-                p.getDepartmentId(),
-                p.getName(),
-                p.getHead()
-        ))
-        .toList();
+                .stream()
+                .map(p -> new DepartmentDTO(
+                        p.getDepartmentId(),
+                        p.getName(),
+                        p.getHead()
+                ))
+                .toList();
     }
 
-    // Get department by ID
+    // 2. Get department by ID
     public Department getDepartmentById(Integer id) {
+
         return repository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Department not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Department not found"
+                ));
     }
 
-    // Add department
+    // 3. Get department head and associated physicians
+    @Transactional(readOnly = true)
+    public DepartmentAssociationsResponse getAssociations(Integer id) {
+
+        Department department = getDepartmentById(id);
+
+        Physician head = physicianRepository
+                .findById(department.getHead())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Department head not found"
+                ));
+
+        PhysicianInfo headInfo = new PhysicianInfo(
+                head.getName(),
+                head.getPosition()
+        );
+
+        List<PhysicianInfo> physicians = department.getPhysicians()
+                .stream()
+                .sorted(Comparator.comparing(Physician::getName))
+                .map(p -> new PhysicianInfo(
+                        p.getName(),
+                        p.getPosition()
+                ))
+                .toList();
+
+        return new DepartmentAssociationsResponse(
+                department.getName(),
+                headInfo,
+                physicians
+        );
+    }
+
+    // 4. Add department
     public Department addDepartment(Department department) {
 
         if (department.getDepartmentId() == null) {
+
             throw new ResponseStatusException(
-                HttpStatus.BAD_REQUEST, "Department ID is required");
+                    HttpStatus.BAD_REQUEST,
+                    "Department ID is required"
+            );
         }
 
         if (repository.existsById(department.getDepartmentId())) {
+
             throw new ResponseStatusException(
-                HttpStatus.CONFLICT, "Department ID already exists");
+                    HttpStatus.CONFLICT,
+                    "Department ID already exists"
+            );
         }
 
-        // Check duplicate department name
-        if(repository.existsByName(department.getName())) {
+        if (repository.existsByName(department.getName())) {
+
             throw new ResponseStatusException(
-                HttpStatus.CONFLICT, "Department name already exists");
+                    HttpStatus.CONFLICT,
+                    "Department name already exists"
+            );
         }
+
         validateDepartmentHead(department.getHead());
 
         return repository.save(department);
     }
 
-    // Update department
+    // 5. Update department
+    @Transactional
     public Department updateDepartment(Integer id, Department department) {
 
         Department existing = getDepartmentById(id);
 
-        // Check duplicate name excluding current department
         if (repository.existsByNameAndDepartmentIdNot(
                 department.getName(), id)) {
 
             throw new ResponseStatusException(
-                HttpStatus.CONFLICT, "Department name already exists");
+                    HttpStatus.CONFLICT,
+                    "Department name already exists"
+            );
         }
+
         validateDepartmentHead(department.getHead());
 
         existing.setName(department.getName());
         existing.setHead(department.getHead());
 
-
         return repository.save(existing);
     }
 
-    // Delete department
-
+    // 6. Delete department
+    @Transactional
     public void deleteDepartment(Integer id) {
 
         Department existing = getDepartmentById(id);
 
-        try {
-            repository.delete(existing);
-        } catch (DataIntegrityViolationException e) {
+        if (!existing.getPhysicians().isEmpty()) {
+
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "Cannot delete department with related records");
+                    "Cannot delete department with related records"
+            );
+        }
+
+        try {
+
+            repository.delete(existing);
+            repository.flush();
+
+        } catch (DataIntegrityViolationException e) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Cannot delete department with related records"
+            );
         }
     }
 
-    // validation
+    // 7. Validate department head
     private void validateDepartmentHead(Integer headId) {
 
-        String sql = "SELECT COUNT(*) FROM Physician WHERE EmployeeID = ?";
+        if (headId == null || !physicianRepository.existsById(headId)) {
 
-        Integer count = jdbcTemplate.queryForObject(
-                sql, Integer.class, headId);
-
-        if (count == null || count == 0) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Department head does not exist");
+                    "Department head does not exist"
+            );
         }
     }
 }
-
-
