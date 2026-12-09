@@ -1,3 +1,4 @@
+
 package com.hms.Hospital_Management_System.DTO;
 
 import java.util.List;
@@ -21,7 +22,5 @@ public class DepartmentAssociationsResponse {
 
         private String name;
         private String position;
-
     }
 }
-

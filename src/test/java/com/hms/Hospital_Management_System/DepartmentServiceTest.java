@@ -15,7 +15,6 @@ import org.springframework.web.server.ResponseStatusException;
 import com.hms.Hospital_Management_System.DTO.DepartmentDTO;
 import com.hms.Hospital_Management_System.Entity.Department;
 import com.hms.Hospital_Management_System.Repository.DepartmentRepository;
-import com.hms.Hospital_Management_System.Service.DepartmentService;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;

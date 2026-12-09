@@ -1,18 +1,18 @@
+
 package com.hms.Hospital_Management_System.Controller;
 
 import java.util.List;
+import jakarta.validation.Valid;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import com.hms.Hospital_Management_System.DTO.DepartmentDTO;
+import com.hms.Hospital_Management_System.DTO.DepartmentAssociationsResponse;
+
 import com.hms.Hospital_Management_System.Entity.Department;
 import com.hms.Hospital_Management_System.Service.DepartmentService;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import com.hms.Hospital_Management_System.DTO.DepartmentAssociationDTO;
+
 import lombok.AllArgsConstructor;
 
 @RestController
@@ -21,35 +21,52 @@ import lombok.AllArgsConstructor;
 public class DepartmentController {
 
     private final DepartmentService service;
-    
-    // Get all departments
-@GetMapping
-    public List<Department> getAllDepartments() {
+
+    // 1. Get all departments
+    @GetMapping
+    public List<DepartmentDTO> getAllDepartments() {
+
         return service.getAllDepartments();
     }
 
-    @GetMapping("/{id}/associations")
-    public DepartmentAssociationDTO getDepartmentAssociations(
-            @PathVariable Integer id) {
+    // 2. Get department by ID
+    @GetMapping("/{id}")
+    public Department getDepartmentById(@PathVariable Integer id) {
 
-        return service.getDepartmentAssociations(id);
+        return service.getDepartmentById(id);
     }
 
-@PostMapping
-public Department addDepartment(@RequestBody Department department) {
-   
-    return service.addDepartment(department);
-}
-@PutMapping("/{id}")
-public Department updateDepartment(@PathVariable Integer id, @RequestBody Department department) {
+    // 3. Get associated physicians
+    @GetMapping("/{id}/associations")
+    public DepartmentAssociationsResponse getAssociations(
+            @PathVariable Integer id) {
 
-    return service.updateDepartment(id, department);
-}
-@DeleteMapping("/{id}")
-public String deleteDepartment(@PathVariable Integer id) {
+        return service.getAssociations(id);
+    }
 
-    service.deleteDepartment(id);
+    // 4. Add department
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Department addDepartment(
+            @Valid @RequestBody Department department) {
 
-    return "Department deleted successfully";
-}
+        return service.addDepartment(department);
+    }
+
+    // 5. Update department
+    @PutMapping("/{id}")
+    public Department updateDepartment(
+            @PathVariable Integer id,
+            @Valid @RequestBody Department department) {
+
+        return service.updateDepartment(id, department);
+    }
+
+    // 6. Delete department
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteDepartment(@PathVariable Integer id) {
+
+        service.deleteDepartment(id);
+    }
 }
