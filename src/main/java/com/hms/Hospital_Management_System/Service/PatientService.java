@@ -18,10 +18,11 @@ public class PatientService {
     public PatientService(PatientRepository patientRepository) {
         this.patientRepository = patientRepository;
     }
-
+    
     // Convert Entity into DTO
     private PatientResponseDTO convertToDTO(Patient patient) {
         return new PatientResponseDTO(
+                patient.getSsn(),
                 patient.getName(),
                 patient.getAddress(),
                 patient.getPhone(),
@@ -29,7 +30,6 @@ public class PatientService {
                 patient.getPcp()
         );
     }
-
     // GET All Patients
     public List<PatientResponseDTO> getAllPatients() {
         return patientRepository.findAll()
