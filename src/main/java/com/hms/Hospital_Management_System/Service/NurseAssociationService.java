@@ -2,10 +2,12 @@ package com.hms.Hospital_Management_System.Service;
 
 import com.hms.Hospital_Management_System.Entity.Nurse;
 import com.hms.Hospital_Management_System.Repository.NurseRepository;
+import com.hms.Hospital_Management_System.Repository.AppointmentRepository;
+import com.hms.Hospital_Management_System.Repository.UndergoesRepository;
 import com.hms.Hospital_Management_System.DTO.NurseAssociationsResponse;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -13,21 +15,25 @@ import java.util.Optional;
 @Service
 public class NurseAssociationService {
 
-    private final JdbcTemplate jdbcTemplate;
     private final NurseRepository nurseRepository;
+    private final AppointmentRepository appointmentRepository;
+    private final UndergoesRepository undergoesRepository;
 
     public NurseAssociationService(
-            JdbcTemplate jdbcTemplate,
-            NurseRepository nurseRepository) {
+            NurseRepository nurseRepository,
+            AppointmentRepository appointmentRepository,
+            UndergoesRepository undergoesRepository) {
 
-        this.jdbcTemplate = jdbcTemplate;
         this.nurseRepository = nurseRepository;
+        this.appointmentRepository = appointmentRepository;
+        this.undergoesRepository = undergoesRepository;
     }
 
+    @Transactional(readOnly = true)
     public Optional<NurseAssociationsResponse> getAssociations(
             Integer nurseId) {
 
-        // Check whether nurse exists
+        // Fetch Nurse object
         Optional<Nurse> nurseOptional =
                 nurseRepository.findById(nurseId);
 
@@ -37,36 +43,23 @@ public class NurseAssociationService {
 
         Nurse nurse = nurseOptional.get();
 
-        // Get associated appointments
-        String appointmentSql = """
-                SELECT AppointmentID
-                FROM Appointment
-                WHERE PrepNurse = ?
-                ORDER BY AppointmentID
-                """;
+        // Fetch associated appointment IDs
+        List<String> appointments = appointmentRepository
+                .findByPrepNurseOrderByAppointmentIDAsc(nurse)
+                .stream()
+                .map(appointment ->
+                        String.valueOf(appointment.getAppointmentID()))
+                .toList();
 
-        List<String> appointments = jdbcTemplate.query(
-                appointmentSql,
-                (rs, rowNum) -> rs.getString("AppointmentID"),
-                nurseId
-        );
+        // Fetch associated procedure names
+        List<String> procedures = undergoesRepository
+                .findByAssistingNurseOrderByProcedures_NameAsc(nurse)
+                .stream()
+                .map(undergoes ->
+                        undergoes.getProcedures().getName())
+                .toList();
 
-        // Get assisted procedure names
-        String procedureSql = """
-                SELECT p.Name
-                FROM Undergoes u
-                JOIN Procedures p
-                ON u.Procedures = p.Code
-                WHERE u.AssistingNurse = ?
-                ORDER BY p.Name
-                """;
-
-        List<String> procedures = jdbcTemplate.query(
-                procedureSql,
-                (rs, rowNum) -> rs.getString("Name"),
-                nurseId
-        );
-
+        // Return required information
         return Optional.of(
                 new NurseAssociationsResponse(
                         nurse.getName(),

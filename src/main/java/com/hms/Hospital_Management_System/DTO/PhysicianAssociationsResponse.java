@@ -1,4 +1,3 @@
-
 package com.hms.Hospital_Management_System.DTO;
 
 import java.util.List;

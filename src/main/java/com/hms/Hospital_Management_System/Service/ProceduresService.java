@@ -3,6 +3,8 @@ package com.hms.Hospital_Management_System.Service;
 import java.util.List;
 
 
+import com.hms.Hospital_Management_System.DTO.PhysicianResponseDTO;
+import com.hms.Hospital_Management_System.Repository.TrainedInRepository;
 import org.springframework.stereotype.Service;
 
 import com.hms.Hospital_Management_System.DTO.ProceduresDTO;
@@ -18,7 +20,7 @@ import lombok.AllArgsConstructor;
 public class ProceduresService {
 
     private final ProceduresRepository repository;
-
+    private final TrainedInRepository trainedInRepository;
 
 
     /*public List<Procedures> getAllProcedures() {
@@ -71,7 +73,24 @@ public class ProceduresService {
         existing.setCost(updated.getCost());
 
         return repository.save(existing);
+
     }
 
+
+    public List<PhysicianResponseDTO> getPhysiciansByProcedure(
+            Integer code) {
+
+        if (!repository.existsById(code)) {
+            throw new RuntimeException("Procedure not found");
+        }
+
+        return trainedInRepository.findByTreatment_Code(code)
+                .stream()
+                .map(t -> new PhysicianResponseDTO(
+                        t.getPhysician().getName(),
+                        t.getPhysician().getPosition()
+                ))
+                .toList();
+    }
 
 }

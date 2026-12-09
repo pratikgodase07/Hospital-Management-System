@@ -9,5 +9,5 @@ public interface DepartmentRepository
     boolean existsByName(String name);
 
     boolean existsByNameAndDepartmentIdNot(
-        String name, Integer departmentId);
+            String name, Integer departmentId);
 }

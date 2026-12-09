@@ -3,9 +3,12 @@ package com.hms.Hospital_Management_System.Controller;
 
 import com.hms.Hospital_Management_System.Service.PhysicianService;
 import com.hms.Hospital_Management_System.Service.PhysicianAssociationService;
+
 import com.hms.Hospital_Management_System.Entity.Physician;
+
 import com.hms.Hospital_Management_System.DTO.PhysicianResponseDTO;
 import com.hms.Hospital_Management_System.DTO.PhysicianAssociationsResponse;
+
 import com.hms.Hospital_Management_System.Exception.ResourceNotFoundException;
 
 import org.springframework.http.HttpStatus;
@@ -80,6 +83,7 @@ public class PhysicianController {
         return ResponseEntity.ok(updatedPhysician);
     }
 
+
     // GET - Physician associations
     @GetMapping("/{id}/associations")
     public ResponseEntity<PhysicianAssociationsResponse> getAssociations(
@@ -94,4 +98,5 @@ public class PhysicianController {
 
         return ResponseEntity.ok(response);
     }
+
 }

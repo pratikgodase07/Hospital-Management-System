@@ -6,6 +6,7 @@ import com.hms.Hospital_Management_System.Repository.PhysicianRepository;
 import com.hms.Hospital_Management_System.DTO.PhysicianResponseDTO;
 
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -14,21 +15,24 @@ public class PhysicianService {
 
     private final PhysicianRepository physicianRepository;
 
-    // Constructor injection
     public PhysicianService(PhysicianRepository physicianRepository) {
         this.physicianRepository = physicianRepository;
     }
 
     // Convert Entity into DTO
     private PhysicianResponseDTO convertToDTO(Physician physician) {
+
         return new PhysicianResponseDTO(
+                physician.getEmployeeId(),
                 physician.getName(),
-                physician.getPosition()
+                physician.getPosition(),
+                physician.getSsn()
         );
     }
 
     // Get all physicians
     public List<PhysicianResponseDTO> getAllPhysicians() {
+
         return physicianRepository.findAll()
                 .stream()
                 .map(this::convertToDTO)
@@ -37,6 +41,7 @@ public class PhysicianService {
 
     // Get physician by EmployeeID
     public Optional<PhysicianResponseDTO> getPhysicianById(Integer id) {
+
         return physicianRepository.findById(id)
                 .map(this::convertToDTO);
     }
@@ -58,9 +63,13 @@ public class PhysicianService {
             Integer id, Physician updatedPhysician) {
 
         return physicianRepository.findById(id).map(existing -> {
+
             existing.setName(updatedPhysician.getName());
             existing.setPosition(updatedPhysician.getPosition());
-            existing.setSsn(updatedPhysician.getSsn());
+
+            if (updatedPhysician.getSsn() != null) {
+                existing.setSsn(updatedPhysician.getSsn());
+            }
 
             Physician savedPhysician = physicianRepository.save(existing);
 

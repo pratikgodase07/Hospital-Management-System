@@ -1,4 +1,3 @@
-
 package com.hms.Hospital_Management_System.Service;
 
 import com.hms.Hospital_Management_System.Entity.Patient;
@@ -22,6 +21,7 @@ public class PatientService {
     // Convert Entity into DTO
     private PatientResponseDTO convertToDTO(Patient patient) {
         return new PatientResponseDTO(
+                patient.getSsn(),
                 patient.getName(),
                 patient.getAddress(),
                 patient.getPhone(),
