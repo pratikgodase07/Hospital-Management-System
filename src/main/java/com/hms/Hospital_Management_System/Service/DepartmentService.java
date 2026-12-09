@@ -5,9 +5,9 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
-
+import com.hms.Hospital_Management_System.Repository.PhysicianRepository;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.jdbc.core.JdbcTemplate;
+//import org.springframework.jdbc.core.JdbcTemplate;
 import com.hms.Hospital_Management_System.DTO.DepartmentDTO;
 import com.hms.Hospital_Management_System.Entity.Department;
 import com.hms.Hospital_Management_System.Repository.DepartmentRepository;
@@ -18,7 +18,7 @@ import lombok.AllArgsConstructor;
 public class DepartmentService {
 
     private final DepartmentRepository repository;
-    private final JdbcTemplate jdbcTemplate;
+    private final PhysicianRepository physicianRepository;
     // Get all departments
     public List<DepartmentDTO> getAllDepartments() {
         return repository.findAll()
@@ -98,7 +98,7 @@ public class DepartmentService {
     }
 
     // validation
-    private void validateDepartmentHead(Integer headId) {
+    /*private void validateDepartmentHead(Integer headId) {
 
         String sql = "SELECT COUNT(*) FROM Physician WHERE EmployeeID = ?";
 
@@ -106,6 +106,16 @@ public class DepartmentService {
                 sql, Integer.class, headId);
 
         if (count == null || count == 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Department head does not exist");
+        }
+    }*/
+
+    private void validateDepartmentHead(Integer headId) {
+
+        if (!physicianRepository.existsById(headId)) {
+
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Department head does not exist");

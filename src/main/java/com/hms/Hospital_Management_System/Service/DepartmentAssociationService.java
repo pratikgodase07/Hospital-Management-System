@@ -1,5 +1,5 @@
 
-package com.hms.Hospital_Management_System.Service;
+/*package com.hms.Hospital_Management_System.Service;
 
 import java.util.List;
 
@@ -65,5 +65,70 @@ public class DepartmentAssociationService {
                 physicians
         );
     }
+}*/
+
+package com.hms.Hospital_Management_System.Service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.hms.Hospital_Management_System.Entity.Department;
+import com.hms.Hospital_Management_System.Entity.Physician;
+
+import com.hms.Hospital_Management_System.Repository.PhysicianRepository;
+import com.hms.Hospital_Management_System.Repository.AffiliatedWithRepository;
+
+import com.hms.Hospital_Management_System.DTO.DepartmentAssociationsResponse;
+import com.hms.Hospital_Management_System.DTO.DepartmentAssociationsResponse.PhysicianInfo;
+
+import lombok.AllArgsConstructor;
+
+@Service
+@AllArgsConstructor
+public class DepartmentAssociationService {
+
+    private final DepartmentService departmentService;
+    private final PhysicianRepository physicianRepository;
+    private final AffiliatedWithRepository affiliatedWithRepository;
+
+    public DepartmentAssociationsResponse getAssociations(Integer id) {
+
+        // Get department
+        Department department =
+                departmentService.getDepartmentById(id);
+
+        // Get department head
+        Physician head = physicianRepository
+                .findById(department.getHead())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Department head not found"));
+
+        PhysicianInfo headInfo = new PhysicianInfo(
+                head.getName(),
+                head.getPosition()
+        );
+
+        // Get affiliated physicians
+        List<PhysicianInfo> physicians = affiliatedWithRepository
+                .findByDepartmentIdOrderByPrimaryAffiliationDescPhysician_NameAsc(id)
+                .stream()
+                .map(a -> new PhysicianInfo(
+                        a.getPhysician().getName(),
+                        a.getPhysician().getPosition()
+                ))
+                .toList();
+
+        return new DepartmentAssociationsResponse(
+                department.getName(),
+                headInfo,
+                physicians
+        );
+    }
 }
+
+
 

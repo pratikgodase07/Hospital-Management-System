@@ -38,7 +38,8 @@ public class DepartmentController {
     }
     @GetMapping("/{id}")
     public Department getDepartmentById(@PathVariable Integer id) {
-        return service.getDepartmentById(id);
+
+    return service.getDepartmentById(id);
     }
 
     @GetMapping("/{id}/associations")
