@@ -1,4 +1,5 @@
 package com.hms.Hospital_Management_System.Controller;
+import com.hms.Hospital_Management_System.DTO.PhysicianResponseDTO;
 import com.hms.Hospital_Management_System.DTO.ProceduresDTO;
 import com.hms.Hospital_Management_System.Entity.Procedures;
 
@@ -9,17 +10,11 @@ import lombok.AllArgsConstructor;
 import java.util.List;
 
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/procedures")
+
 @AllArgsConstructor
 public class ProceduresController {
 
@@ -57,6 +52,13 @@ public class ProceduresController {
             @PathVariable Integer code,
             @RequestBody Procedures procedure) {
         return service.updateProcedure(code, procedure);
+    }
+
+    @GetMapping("/{code}/physicians")
+    public List<PhysicianResponseDTO> getPhysiciansByProcedure(
+            @PathVariable Integer code) {
+
+        return service.getPhysiciansByProcedure(code);
     }
 
 }
