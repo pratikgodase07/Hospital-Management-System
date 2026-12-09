@@ -13,6 +13,10 @@ import com.hms.Hospital_Management_System.Entity.Department;
 import com.hms.Hospital_Management_System.Repository.DepartmentRepository;
 import lombok.AllArgsConstructor;
 
+import com.hms.Hospital_Management_System.DTO.DepartmentAssociationDTO;
+import com.hms.Hospital_Management_System.Entity.Physician;
+import org.springframework.transaction.annotation.Transactional;
+
 @Service
 @AllArgsConstructor
 public class DepartmentService {
@@ -120,6 +124,25 @@ public class DepartmentService {
                     HttpStatus.BAD_REQUEST,
                     "Department head does not exist");
         }
+    }
+
+
+    @Transactional(readOnly = true)
+    public DepartmentAssociationDTO getDepartmentAssociations(Integer id) {
+
+        Department department = getDepartmentById(id);
+
+        List<String> physicianNames = department.getPhysicians()
+                .stream()
+                .map(Physician::getName)
+                .sorted()
+                .toList();
+
+        return new DepartmentAssociationDTO(
+                department.getDepartmentId(),
+                department.getName(),
+                physicianNames
+        );
     }
 }
 
