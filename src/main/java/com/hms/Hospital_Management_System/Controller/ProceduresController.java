@@ -1,4 +1,5 @@
 package com.hms.Hospital_Management_System.Controller;
+import com.hms.Hospital_Management_System.DTO.PhysicianResponseDTO;
 import com.hms.Hospital_Management_System.DTO.ProceduresDTO;
 import com.hms.Hospital_Management_System.Entity.Procedures;
 
@@ -13,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/procedures")
-@CrossOrigin(origins = "http://localhost:8082")
+
 @AllArgsConstructor
 public class ProceduresController {
 
@@ -51,6 +52,13 @@ public class ProceduresController {
             @PathVariable Integer code,
             @RequestBody Procedures procedure) {
         return service.updateProcedure(code, procedure);
+    }
+
+    @GetMapping("/{code}/physicians")
+    public List<PhysicianResponseDTO> getPhysiciansByProcedure(
+            @PathVariable Integer code) {
+
+        return service.getPhysiciansByProcedure(code);
     }
 
 }
