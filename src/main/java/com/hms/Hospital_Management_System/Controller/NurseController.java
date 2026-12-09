@@ -30,46 +30,43 @@ public class NurseController {
 
     // POST - Add Nurse
     @PostMapping
-    public ResponseEntity<Nurse> addNurse(
-            @RequestBody Nurse nurse) {
+    public ResponseEntity<Nurse> addNurse(@RequestBody Nurse nurse) {
 
         Nurse savedNurse = nurseService.addNurse(nurse);
 
-        return new ResponseEntity<>(
-                savedNurse, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(savedNurse);
     }
 
     // GET - Get All Nurses
     @GetMapping
     public ResponseEntity<List<NurseResponseDTO>> getAllNurses() {
 
-        return ResponseEntity.ok(
-                nurseService.getAllNurses());
+        return ResponseEntity.ok(nurseService.getAllNurses());
     }
 
     // GET - Get Nurse By ID
     @GetMapping("/{id}")
     public ResponseEntity<Nurse> getNurseById(
-            @PathVariable Integer id) {
+            @PathVariable("id") Integer id) {
 
-        return ResponseEntity.ok(
-                nurseService.getNurseById(id));
+        return ResponseEntity.ok(nurseService.getNurseById(id));
     }
 
     // PUT - Update Nurse
     @PutMapping("/{id}")
     public ResponseEntity<Nurse> updateNurse(
-            @PathVariable Integer id,
+            @PathVariable("id") Integer id,
             @RequestBody Nurse nurse) {
 
         return ResponseEntity.ok(
                 nurseService.updateNurse(id, nurse));
     }
 
-    // GET - Nurse Associations (Screen 3)
+    // GET - Nurse Associations
     @GetMapping("/{id}/associations")
-    public ResponseEntity<NurseAssociationsResponse> getAssociations(
-            @PathVariable Integer id) {
+    public ResponseEntity<NurseAssociationsResponse> getNurseAssociations(
+            @PathVariable("id") Integer id) {
 
         NurseAssociationsResponse response =
                 nurseAssociationService.getAssociations(id)
