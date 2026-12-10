@@ -14,13 +14,14 @@ import java.util.ArrayList;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.hibernate.annotations.Immutable;
+import org.springframework.data.domain.Persistable;
 
 @Entity
 @Table(name = "Department")
 @NoArgsConstructor
 @Getter
 @Setter
-public class Department {
+public class Department implements Persistable<Integer> {
 
     @Id
     @Positive(message = "Department ID must be positive")
@@ -49,9 +50,33 @@ public class Department {
     )
     private List<Physician> physicians = new ArrayList<>();
 
+    @Transient
+    @JsonIgnore
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
+    private boolean isNew = true;
+
     public Department(Integer departmentId, String name, Integer head) {
         this.departmentId = departmentId;
         this.name = name;
         this.head = head;
+    }
+
+    @Override
+    @JsonIgnore
+    public Integer getId() {
+        return departmentId;
+    }
+
+    @Override
+    @JsonIgnore
+    public boolean isNew() {
+        return isNew;
+    }
+
+    @PostPersist
+    @PostLoad
+    void markNotNew() {
+        this.isNew = false;
     }
 }

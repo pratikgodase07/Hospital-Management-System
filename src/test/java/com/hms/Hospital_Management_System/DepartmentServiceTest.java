@@ -7,7 +7,6 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.web.server.ResponseStatusException;
@@ -15,6 +14,8 @@ import org.springframework.web.server.ResponseStatusException;
 import com.hms.Hospital_Management_System.DTO.DepartmentDTO;
 import com.hms.Hospital_Management_System.Entity.Department;
 import com.hms.Hospital_Management_System.Repository.DepartmentRepository;
+import com.hms.Hospital_Management_System.Repository.PhysicianRepository;
+import com.hms.Hospital_Management_System.Service.DepartmentService;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -22,17 +23,17 @@ import static org.mockito.Mockito.*;
 class DepartmentServiceTest {
 
     private DepartmentRepository repository;
-    private JdbcTemplate jdbcTemplate;
+    private PhysicianRepository physicianRepository;
     private DepartmentService service;
 
     @BeforeEach
     void setup() {
 
         repository = mock(DepartmentRepository.class);
-        jdbcTemplate = mock(JdbcTemplate.class);
+        physicianRepository = mock(PhysicianRepository.class);
 
         service = new DepartmentService(
-                repository, jdbcTemplate);
+                repository, physicianRepository);
     }
 
     // Test 1: Get all departments
@@ -92,10 +93,8 @@ class DepartmentServiceTest {
         Department department =
                 new Department(4, "Cardiology", 2);
 
-        when(jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM Physician WHERE EmployeeID = ?",
-                Integer.class, 2))
-                .thenReturn(1);
+        when(physicianRepository.existsById(2))
+                .thenReturn(true);
 
         when(repository.save(department))
                 .thenReturn(department);
@@ -150,10 +149,8 @@ class DepartmentServiceTest {
         Department department =
                 new Department(4, "Cardiology", 999);
 
-        when(jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM Physician WHERE EmployeeID = ?",
-                Integer.class, 999))
-                .thenReturn(0);
+        when(physicianRepository.existsById(999))
+                .thenReturn(false);
 
         ResponseStatusException exception =
                 assertThrows(ResponseStatusException.class,
@@ -176,10 +173,8 @@ class DepartmentServiceTest {
         when(repository.findById(4))
                 .thenReturn(Optional.of(existing));
 
-        when(jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM Physician WHERE EmployeeID = ?",
-                Integer.class, 5))
-                .thenReturn(1);
+        when(physicianRepository.existsById(5))
+                .thenReturn(true);
 
         when(repository.save(existing))
                 .thenReturn(existing);
